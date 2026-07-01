@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seguimiento de tapiceria</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Produccion y entregas</p>
+      <h1>Seguimiento de tapiceria</h1>
+    </div>
+    <div class="today" id="todayLabel"></div>
+  </header>
+
+  <main>
+    <section class="summary" aria-label="Resumen">
+      <article class="metric urgent">
+        <span>Vencidas</span>
+        <strong id="overdueCount">0</strong>
+      </article>
+      <article class="metric warning">
+        <span>Vencen en 7 dias</span>
+        <strong id="soonCount">0</strong>
+      </article>
+      <article class="metric">
+        <span>Pendientes</span>
+        <strong id="pendingCount">0</strong>
+      </article>
+      <article class="metric ok">
+        <span>Entregadas</span>
+        <strong id="deliveredCount">0</strong>
+      </article>
+    </section>
+
+    <section class="toolbar" aria-label="Filtros">
+      <label>
+        <span>Buscar</span>
+        <input id="searchInput" type="search" placeholder="Orden, localidad, nota...">
+      </label>
+      <label>
+        <span>Entrega</span>
+        <select id="deliveryFilter"></select>
+      </label>
+      <label>
+        <span>Produccion</span>
+        <select id="productionFilter"></select>
+      </label>
+      <label>
+        <span>Localidad</span>
+        <select id="cityFilter"></select>
+      </label>
+      <fieldset class="view-buttons" aria-label="Vista">
+        <legend>Vista</legend>
+        <button class="view-button active" type="button" data-risk="all">Todas</button>
+        <button class="view-button" type="button" data-risk="factory">Reclamar</button>
+        <button class="view-button" type="button" data-risk="overdue">Vencidas</button>
+        <button class="view-button" type="button" data-risk="soon">7 dias</button>
+        <button class="view-button" type="button" data-risk="missing">Incompletas</button>
+      </fieldset>
+      <button id="clearFilters" type="button">Limpiar</button>
+    </section>
+
+    <section class="syncbar" aria-label="Sincronizacion">
+      <div>
+        <strong>Lectura automatica de fabrica</strong>
+        <span id="syncStatus">Preparando sincronizacion...</span>
+      </div>
+      <div class="sync-actions">
+        <button id="syncNow" type="button">Leer planilla ahora</button>
+        <button id="exportCsv" type="button">Exportar</button>
+        <button id="printView" type="button">Imprimir</button>
+        <a href="https://docs.google.com/spreadsheets/d/1cTiPxMNsX_2w_bCanWtry-xHGkot4z5MmaqORIkudW4/edit?gid=0#gid=0" target="_blank" rel="noreferrer">Abrir planilla</a>
+      </div>
+    </section>
+
+    <section class="importer">
+      <details>
+        <summary>Carga manual de respaldo</summary>
+        <p>Usalo solo si Google bloquea la lectura automatica. Copia la tabla desde Google Sheets, pegala aca y toca actualizar.</p>
+        <textarea id="pasteArea" spellcheck="false" placeholder="Pegá acá las filas copiadas de la planilla..."></textarea>
+        <div class="actions">
+          <button id="loadPaste" type="button">Actualizar tablero</button>
+          <button id="resetData" type="button">Volver a datos iniciales</button>
+        </div>
+      </details>
+    </section>
+
+    <section class="board" aria-label="Ordenes">
+      <div class="board-head">
+        <h2 id="resultTitle">Ordenes</h2>
+        <span id="resultCount"></span>
+      </div>
+      <div class="city-summary" id="citySummary" aria-label="Resumen por localidad"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Prioridad</th>
+              <th>Orden</th>
+              <th>Localidad</th>
+              <th>Produccion</th>
+              <th>Entrega</th>
+              <th>Limite</th>
+              <th>Dias</th>
+              <th>Tipo</th>
+              <th>Nota</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

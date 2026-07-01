@@ -1,0 +1,36 @@
+SEGUIMIENTO DE TAPICERIA
+
+Como abrirlo
+1. Abrir el archivo index.html.
+2. El tablero ya trae cargada la planilla inicial.
+3. Al abrir, intenta leer automaticamente la planilla de Google.
+
+Como actualizarlo
+1. Usar el boton "Leer planilla ahora".
+2. Si Google permite la lectura, el tablero se actualiza solo.
+3. Tambien revisa automaticamente cada 3 minutos mientras esta abierto.
+
+Si Google bloquea la lectura automatica
+1. Entrar a Google Sheets.
+2. Seleccionar la tabla completa con encabezados.
+3. Copiar.
+4. En el tablero, abrir "Carga manual de respaldo".
+5. Pegar y tocar "Actualizar tablero".
+
+Que muestra
+- Vencidas: ordenes no entregadas con fecha limite anterior al dia actual.
+- Vencen en 7 dias: ordenes no entregadas con fecha limite cercana.
+- Pendientes: ordenes sin entrega real o estado entregado.
+- Entregadas: ordenes marcadas como entregadas o con fecha de entrega real.
+- Prioridad: vencida, reclamar, urgente, revisar, normal o entregada.
+- Resumen por localidad: principales zonas con pendientes visibles segun los filtros.
+
+Acciones utiles
+- "Reclamar a fabrica" muestra vencidas o casos con falta/debe/replanificar/pausada/esperando.
+- "Exportar" descarga las ordenes visibles segun los filtros actuales.
+- "Imprimir" prepara una vista simple para papel o PDF.
+
+Los datos actualizados quedan guardados en este navegador. Para volver a la carga inicial, usar "Volver a datos iniciales".
+
+Importante
+Si la planilla de Google esta privada, el navegador puede impedir que este archivo local la lea aunque vos tengas permiso para verla. En ese caso hace falta que el archivo este compartido como lectura por enlace o publicado como CSV por quien administra la planilla.
